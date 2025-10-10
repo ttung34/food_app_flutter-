@@ -58,9 +58,11 @@ class MyCartTitle extends StatelessWidget {
                             cartItem.foodModel,
                             cartItem.selectedAddons,
                           );
+                          print(cartItem.foodModel.name);
                         },
                         onDecrement: () {
                           restaurant.removeFromCart(cartItem);
+                          print(cartItem.foodModel.name);
                         },
                       ),
                     ],

@@ -17,9 +17,9 @@ class _LoginPageState extends State<LoginPage> {
   final TextEditingController pwController = TextEditingController();
 
   void login() async {
-    final _authService = AuthService();
+    final authService = AuthService();
     try {
-      await _authService.login(emailController.text, pwController.text);
+      await authService.login(emailController.text, pwController.text);
     } catch (e) {
       showDialog(
         context: context,
@@ -91,6 +91,32 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                 ),
               ],
+            ),
+            const SizedBox(height: 25),
+            Container(
+              padding: const EdgeInsets.all(25),
+              margin: const EdgeInsets.symmetric(horizontal: 25),
+              child: ElevatedButton.icon(
+                onPressed: () => AuthService().signInWithGoogle(),
+                label: Text(
+                  "Google Sign In",
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                ),
+                icon: Image.asset(
+                  "assets/images/logo.png",
+                  fit: BoxFit.cover,
+                  height: 24,
+                  width: 24,
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Theme.of(context).colorScheme.tertiary,
+                  foregroundColor: Theme.of(context).colorScheme.inversePrimary,
+                  minimumSize: const Size(double.infinity, 50),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+              ),
             ),
           ],
         ),

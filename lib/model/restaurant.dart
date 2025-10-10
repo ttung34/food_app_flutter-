@@ -337,6 +337,8 @@ class Restaurant extends ChangeNotifier {
   // add to cart
   final List<CartItem> _cart = [];
 
+  double totalPrice = 0;
+
   void addToCart(FoodModel foodModel, List<Addon> selectedAddons) {
     CartItem? cartItem = _cart.firstWhereOrNull((item) {
       //check if the food item are the same
@@ -347,6 +349,7 @@ class Restaurant extends ChangeNotifier {
         item.selectedAddons,
         selectedAddons,
       );
+
       return isSameFood && isSameAddons;
     });
 
@@ -387,7 +390,8 @@ class Restaurant extends ChangeNotifier {
       }
       total += itemTotal * cartItem.quantity;
     }
-    return total;
+    totalPrice = total;
+    return totalPrice;
   }
 
   // get total number of item in cart

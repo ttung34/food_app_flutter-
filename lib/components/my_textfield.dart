@@ -16,7 +16,7 @@ class MyTextfield extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 25),
-      child: TextFormField(
+      child: TextField(
         controller: controller,
         obscureText: obscureText,
         decoration: InputDecoration(

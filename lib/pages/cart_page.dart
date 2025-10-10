@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:food_app/components/cart/my_cart_title.dart';
 import 'package:food_app/components/my_button.dart';
 import 'package:food_app/model/restaurant.dart';
+import 'package:food_app/pages/add_note_page.dart';
 import 'package:food_app/pages/payment_page.dart';
 import 'package:provider/provider.dart';
 
@@ -17,14 +18,20 @@ class _CartPageState extends State<CartPage> {
 
   void initState() {
     super.initState();
-    final totalPrice = context.read<Restaurant>().getTotalPrice();
-    totalPrices = totalPrice;
+  }
+
+  void _showAddNoteDialog(BuildContext context) async {
+    final note = await showDialog<String>(
+      context: context,
+      builder: (_) => const AddNotePage(),
+    );
+    if (note != null && note.isNotEmpty) {
+      print("Ghi chú được nhập: $note");
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final totalPrice = context.read<Restaurant>().getTotalPrice;
-
     return Consumer<Restaurant>(
       builder: (context, restaurant, child) {
         final userCart = restaurant.cart;
@@ -74,6 +81,7 @@ class _CartPageState extends State<CartPage> {
                               itemCount: userCart.length,
                               itemBuilder: (context, index) {
                                 final cartItem = userCart[index];
+                                print("Cart page: ${cartItem}");
                                 return MyCartTitle(cartItem: cartItem);
                               },
                             ),
@@ -83,6 +91,16 @@ class _CartPageState extends State<CartPage> {
               ),
 
               const SizedBox(height: 10),
+
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+                child: ElevatedButton(
+                  onPressed: () => _showAddNoteDialog(context),
+                  child: Text("Thêm ghi chú"),
+                ),
+              ),
+              const SizedBox(height: 10),
+
               Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 25,
@@ -100,7 +118,7 @@ class _CartPageState extends State<CartPage> {
                     ),
                     Spacer(),
                     Text(
-                      "\$${totalPrices.toStringAsFixed(2)}",
+                      "\$${restaurant.getTotalPrice().toStringAsFixed(2)}",
                       style: TextStyle(
                         fontSize: 16,
                         color: Colors.red,
